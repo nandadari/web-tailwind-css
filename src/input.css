@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+
+@theme{
+    --color-primary: #a38e88;
+    --color-brown: #361509;
+    --color-bg:#efebea;
+      --screen-2xl: 1320px;
+
+}
+
+html {
+  /* Ini adalah Custom Property yang digunakan oleh utilitas `font-sans` */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  
+  /* Menerapkan font Inter sebagai default */
+  font-family: var(--font-sans); 
+}
+
+.navbar-fixed {
+    /* Setiap kelas dipisahkan oleh spasi. 
+       bg-white, bg-opacity-60, dan backdrop-blur-sm adalah 3 kelas berbeda. */
+    @apply fixed z-[9999] bg-white  backdrop-blur-sm shadow-md  ;
+    opacity: 0.8; /* Properti CSS standar */
+    /* CATATAN: Ini membuat teks, ikon, dan latar belakang semuanya 60% transparan */
+    
+    /* backdrop-filter tetap perlu dipanggil */
+    @apply backdrop-blur-sm;
+}
+
+.container {
+    /* Menerapkan utilitas dasar container */
+    @apply container; 
+    
+    /* Menerapkan center: true (menggunakan mx-auto) */
+    @apply mx-auto; 
+
+    /* Menerapkan padding: 16px (menggunakan px-4, default Tailwind) */
+    @apply px-4;
+   
+     @apply max-w-5xl;
+
+}
+
+.hamburger-line {
+  @apply w-[30px] h-[2px] my-2 block bg-brown  ;
+}
+
+/* Animasi Hamburger: Menggunakan @apply */
+.hamburger-active > span:nth-child(1) {
+  @apply rotate-45;
+}
+.hamburger-active > span:nth-child(2) {
+  @apply scale-0;
+}
+.hamburger-active > span:nth-child(3) {
+  @apply -rotate-45;
+}
